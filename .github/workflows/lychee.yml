@@ -2,9 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 #
 # Checks the links in the profile README and the workflows with lychee. The
-# view counter is excluded, since every request counts as a view and the
-# endpoint answers 503 to rapid requests. The weekly schedule reports a dead
-# link even when the repository is quiet.
+# weekly schedule reports a dead link even when the repository is quiet.
 ---
 name: lychee
 'on':
@@ -33,7 +31,6 @@ jobs:
       - uses: lycheeverse/lychee-action@v2.9.0
         with:
           args: >-
-            --exclude 'pipedream\.net'
             --max-retries 3
             --no-progress
             .github/workflows/*.yml
