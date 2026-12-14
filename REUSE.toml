@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 David Rabkin
+# SPDX-License-Identifier: 0BSD
+#
+# Declares the copyright and license of the files that cannot carry an SPDX
+# header themselves.
+version = 1
+
+[[annotations]]
+path = [
+	"README.md",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 David Rabkin"
+SPDX-License-Identifier = "0BSD"
