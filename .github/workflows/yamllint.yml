@@ -1,13 +1,14 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# Lints the Dependabot and workflow files with yamllint in strict mode, so a
-# warning fails the job too.
+# Lints the conform, Dependabot, zizmor, and workflow files with yamllint in
+# strict mode, so a warning fails the job too.
 ---
 name: yamllint
 'on':
   pull_request:
     paths: &paths
+      - .conform.yaml
       - .github/**
   push:
     branches: [master]
@@ -32,6 +33,7 @@ jobs:
       - uses: ibiqlik/action-yamllint@v3.1.1
         with:
           file_or_dir: >
+            ./.conform.yaml
             ./.github/*.yml
             ./.github/workflows/*.yml
           strict: true
