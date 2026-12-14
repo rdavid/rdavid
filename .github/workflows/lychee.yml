@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: 0BSD
 #
 # Checks the links in the profile README and the workflows with lychee. The
-# weekly schedule reports a dead link even when the repository is quiet.
+# LinkedIn link is excluded, since LinkedIn answers 999 to automated requests
+# from CI runners. The weekly schedule reports a dead link even when the
+# repository is quiet.
 ---
 name: lychee
 'on':
@@ -31,6 +33,7 @@ jobs:
       - uses: lycheeverse/lychee-action@v2.9.0
         with:
           args: >-
+            --exclude 'linkedin\.com'
             --max-retries 3
             --no-progress
             .github/workflows/*.yml
